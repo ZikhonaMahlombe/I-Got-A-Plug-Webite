@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification — I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .verify-wrap { 
+      max-width: 580px;
+       margin: 100px auto; 
+       padding: 0 16px; 
+      }
+    h2 { 
+      color: var(--primary-color); 
+      margin-bottom: 8px; 
+    }
+    .card { 
+      background: #1a1a1a; 
+      border-radius: 12px; 
+      padding: 28px;
+      border: 1px solid #2a2a2a; 
+      margin-bottom: 20px;
+     }
+    .status-box { 
+      display: flex; 
+      align-items: center;
+       gap: 14px; 
+       padding: 16px;
+      border-radius: 8px; 
+      margin-bottom: 20px; 
+    }
+    .status-box.pending  { 
+      background: #2a2a1a; 
+      border: 1px solid #5a5a1a; 
+    }
+    .status-box.approved { 
+      background: #1a2e1a; 
+      border: 1px solid #2d5a2d; 
+    }
+    .status-box.rejected { 
+      background: #2e1a1a; 
+      border: 1px solid #5a2d2d; 
+    }
+    .status-box.none     { 
+      background: #1a1a2e; 
+      border: 1px solid #2d2d5a; 
+    }
+    .status-icon { 
+      font-size: 2rem; 
+    }
+    .status-text h4 { 
+      font-size: 15px; 
+      color: var(--white-color); 
+      margin-bottom: 4px; 
+    }
+    .status-text p  { 
+      font-size: 13px; 
+      color: #888; 
+    }
+    label { 
+      display: block; 
+      color: #aaa; 
+      font-size: 13px; 
+      margin-bottom: 6px; 
+      font-weight: 600; 
+    }
+    .upload-box { 
+      border: 2px dashed #333; 
+      border-radius: 8px; 
+      padding: 24px;
+      text-align: center; 
+      cursor: pointer; 
+      transition: 0.2s; 
+      margin-bottom: 16px; 
+    }
+    .upload-box:hover { 
+      border-color: var(--primary-color); 
+    }
+    .upload-box input { 
+      display: none; 
+    }
+    .upload-box i { 
+      font-size: 2rem; 
+      color: #444; 
+      display: block;
+       margin-bottom: 8px; 
+      }
+    .upload-box p { 
+      color: #666; 
+      font-size: 13px; 
+    }
+    .upload-box .file-name { 
+      color: var(--primary-color); 
+      font-size: 13px; 
+      margin-top: 6px; 
+    }
+    .btn { 
+      width: 100%; 
+      padding: 13px; 
+      background: var(--primary-color); 
+      color: var(--primary-text); 
+      font-weight: 700;
+      font-size: 15px; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer;
+      font-family: inherit; 
+      transition: 0.2s; 
+    }
+    .btn:hover { 
+      background: var(--primary-color); 
+    }
+    .btn:disabled { 
+      background: #555; 
+      cursor: not-allowed; 
+    }
+    .feedback { 
+      padding: 12px; 
+      border-radius: 6px; 
+      margin-top: 12px;
+      font-size: 13px; 
+      display: none; 
+    }
+    .feedback.success { 
+      background: #1e4d2b; 
+      color: #6fcf6f; 
+      display: block; 
+    }
+    .feedback.error   { 
+      background: #4d1e1e; 
+      color: #e6a8a8; 
+      display: block; 
+    }
+    .steps { 
+      counter-reset: step; 
+    }
+    .step { 
+      display: flex; 
+      gap: 12px; 
+      margin-bottom: 14px; 
+      font-size: 13px; 
+      color: #888; 
+    }
+    .step::before { 
+      counter-increment: step; 
+      content: counter(step);
+      background: var(--primary-color); 
+      color: var(--primary-text); 
+      width: 22px; 
+      height: 22px;
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-weight: 700; 
+      font-size: 11px; 
+      flex-shrink: 0; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="verify-wrap">
+    <h2>Identity Verification</h2>
+    <p style="color:#888;margin-bottom:24px;font-size:14px;">
+      Verified users get a ✓ badge and build more trust with buyers and sellers.
+    </p>
+
+    <div id="status-area"></div>
+
+    <div class="card" id="form-card">
+      <h3 style="color:#BBDA52;margin-bottom:16px;">Submit Verification</h3>
+
+      <div class="steps" style="margin-bottom:20px;">
+        <div class="step">Upload a clear selfie photo of yourself</div>
+        <div class="step">Upload your SA ID, passport, or driver's licence</div>
+        <div class="step">Admin reviews within 24 hours</div>
+        <div class="step">Get your ✓ verified badge</div>
+      </div>
+
+      <label>Profile Photo (selfie) *</label>
+      <div class="upload-box" onclick="document.getElementById('photo-input').click()">
+        <input type="file" id="photo-input" accept="image/*" onchange="showFileName('photo-input','photo-name')">
+        <i class="ri-camera-line"></i>
+        <p>Click to upload your photo</p>
+        <div class="file-name" id="photo-name"></div>
+      </div>
+
+      <label>ID Document (ID card, passport, or driver's licence) *</label>
+      <div class="upload-box" onclick="document.getElementById('doc-input').click()">
+        <input type="file" id="doc-input" accept="image/*,.pdf" onchange="showFileName('doc-input','doc-name')">
+        <i class="ri-file-shield-2-line"></i>
+        <p>Click to upload your ID document</p>
+        <p style="font-size:11px;color:#555;margin-top:4px;">JPG, PNG, WebP or PDF accepted</p>
+        <div class="file-name" id="doc-name"></div>
+      </div>
+
+      <button class="btn" id="submit-btn" onclick="submitVerification()">
+        Submit for Verification
+      </button>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    function showFileName(inputId, nameId) {
+      const file = document.getElementById(inputId).files[0];
+      document.getElementById(nameId).textContent = file ? file.name : '';
+    }
+
+    async function loadStatus() {
+      const res  = await fetch('api/verify.php', { credentials: 'include' });
+      const data = await res.json();
+
+      if (data.error === 'not_logged_in') { window.location.href = 'Sign_Up.html'; return; }
+
+      const area     = document.getElementById('status-area');
+      const formCard = document.getElementById('form-card');
+
+      if (data.status === 'not_submitted') {
+        area.innerHTML = `
+          <div class="status-box none">
+            <div class="status-icon">🔓</div>
+            <div class="status-text">
+              <h4>Not Verified</h4>
+              <p>Submit your documents below to get verified.</p>
+            </div>
+          </div>`;
+      } else if (data.status === 'pending') {
+        area.innerHTML = `
+          <div class="status-box pending">
+            <div class="status-icon">⏳</div>
+            <div class="status-text">
+              <h4>Verification Pending</h4>
+              <p>Your documents are under review. We'll notify you within 24 hours.</p>
+            </div>
+          </div>`;
+        formCard.style.display = 'none';
+      } else if (data.status === 'approved') {
+        area.innerHTML = `
+          <div class="status-box approved">
+            <div class="status-icon">✅</div>
+            <div class="status-text">
+              <h4>Verified!</h4>
+              <p>You are verified. Your ✓ badge is now visible on your profile and listings.</p>
+            </div>
+          </div>`;
+        formCard.style.display = 'none';
+      } else if (data.status === 'rejected') {
+        area.innerHTML = `
+          <div class="status-box rejected">
+            <div class="status-icon">❌</div>
+            <div class="status-text">
+              <h4>Verification Rejected</h4>
+              <p>${data.rejection_note || 'Please resubmit with clearer documents.'}</p>
+            </div>
+          </div>`;
+      }
+    }
+
+    async function submitVerification() {
+      const btn      = document.getElementById('submit-btn');
+      const feedback = document.getElementById('feedback');
+      const photo    = document.getElementById('photo-input').files[0];
+      const doc      = document.getElementById('doc-input').files[0];
+
+      if (!photo || !doc) {
+        feedback.textContent   = 'Please upload both a photo and an ID document.';
+        feedback.className     = 'feedback error';
+        return;
+      }
+
+      btn.disabled    = true;
+      btn.textContent = 'Uploading…';
+
+      const formData = new FormData();
+      formData.append('photo',  photo);
+      formData.append('id_doc', doc);
+
+      try {
+        const res  = await fetch('api/verify.php', { method: 'POST', credentials: 'include', body: formData });
+        const data = await res.json();
+        if (data.success) {
+          feedback.textContent = data.message;
+          feedback.className   = 'feedback success';
+          setTimeout(() => loadStatus(), 1500);
+        } else {
+          feedback.textContent = data.error || 'Submission failed.';
+          feedback.className   = 'feedback error';
+          btn.disabled    = false;
+          btn.textContent = 'Submit for Verification';
+        }
+      } catch {
+        feedback.textContent = 'Network error. Please try again.';
+        feedback.className   = 'feedback error';
+        btn.disabled    = false;
+        btn.textContent = 'Submit for Verification';
+      }
+    }
+
+    loadStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart — I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-wrapper { 
+      max-width: 900px; 
+      margin: 100px auto; 
+      padding: 0 16px; 
+    }
+    h2 { 
+      color: var(--primary-color); 
+      margin-bottom: 24px; 
+    }
+    .cart-empty { 
+      color: #888; 
+      text-align: center; 
+      padding: 60px 0; 
+      font-size: 1.1rem; 
+    }
+    .cart-empty a { 
+      color: var(--primary-color); 
+    }
+    .cart-table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 32px; 
+    }
+    .cart-table th { 
+      text-align: left; 
+      padding: 12px; 
+      color: var(--primary-color);
+      border-bottom: 2px solid #333; 
+      font-size: 13px; 
+      text-transform: uppercase; 
+    }
+    .cart-table td { 
+      padding: 12px; 
+      border-bottom: 1px solid #222; 
+      color: #ccc; 
+      vertical-align: middle; 
+    }
+    .cart-table img {
+       width: 64px; 
+       height: 64px; 
+       object-fit: cover; 
+       border-radius: 6px; 
+      }
+    .cart-title { 
+      font-weight: 600; 
+      color: #fff; 
+      font-size: 14px; 
+    }
+    .cart-condition { 
+      font-size: 12px; 
+      color: #888; 
+    }
+    .qty-btn { 
+      background: #333; 
+      color: #fff; 
+      border: none; 
+      width: 28px; 
+      height: 28px;
+      border-radius: 4px; 
+      cursor: pointer; 
+      font-size: 16px; 
+      line-height: 1; 
+    }
+    .qty-display { 
+      display: inline-block; 
+      min-width: 32px; 
+      text-align: center; 
+      color: #fff; 
+    }
+    .remove-btn { 
+      background: #c0392b; 
+      color: #fff; 
+      border: none; 
+      border-radius: 4px;
+      padding: 6px 12px; 
+      cursor: pointer; 
+      font-size: 12px; 
+    }
+    .cart-summary { 
+      background: #1a1a1a; 
+      border-radius: 8px; 
+      padding: 24px; 
+      max-width: 360px;
+      margin-left: auto; 
+    }
+    .cart-summary h3 { 
+      color: var(--primary-color); 
+      margin-bottom: 16px; 
+    }
+    .summary-row { 
+      display: flex; 
+      justify-content: space-between; 
+      color: var(--white-color);
+      margin-bottom: 10px; 
+      font-size: 14px; 
+    }
+    .summary-total { 
+      display: flex; 
+      justify-content: space-between; 
+      color: var(--white-color);
+      font-size: 18px; 
+      font-weight: 700; 
+      margin-top: 16px;
+      padding-top: 16px; 
+      border-top: 1px solid #333; 
+    }
+    .checkout-btn { 
+      display: block; 
+      width: 100%; 
+      margin-top: 20px; 
+      padding: 14px;
+      background: var(--primary-color); 
+      color: #333; font-weight: 700;
+      font-size: 16px;
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer;
+      font-family: inherit; 
+      text-align: center; 
+      transition: 0.2s; 
+    }
+    .checkout-btn:hover { 
+      background: var(--primary-color); 
+    }
+    .loading { 
+      color: #888; 
+      text-align: center; 
+      padding: 40px; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="I Got A Plug Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+   <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="cart-wrapper">
+    <h2>My Cart</h2>
+    <div id="cart-content" class="loading">Loading your cart…</div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    async function loadCart() {
+      const content = document.getElementById('cart-content');
+      try {
+        const res  = await fetch('api/cart.php', { credentials: 'include' });
+        const data = await res.json();
+
+        if (data.error === 'not_logged_in') {
+          window.location.href = 'Sign_Up.html';
+          return;
+        }
+
+        if (data.items.length === 0) {
+          content.innerHTML = `
+            <div class="cart-empty">
+              <i class="ri-shopping-cart-line" style="font-size:3rem;color:#444;display:block;margin-bottom:16px;"></i>
+              Your cart is empty. <a href="Categories.html">Continue shopping</a>
+            </div>`;
+          return;
+        }
+
+        document.getElementById('nav-cart-count').textContent = data.items.length;
+
+        const rows = data.items.map(item => `
+          <tr id="item-${item.product_id}">
+            <td><img src="${item.image || 'images/placeholder.jpg'}" alt="${item.title}"></td>
+            <td>
+              <div class="cart-title">${item.title}</div>
+              <div class="cart-condition">Sold by ${item.seller_name}</div>
+            </td>
+            <td>R ${parseFloat(item.price).toFixed(2)}</td>
+            <td>
+              <button class="qty-btn" onclick="updateQty(${item.product_id}, ${item.quantity - 1})">−</button>
+              <span class="qty-display">${item.quantity}</span>
+              <button class="qty-btn" onclick="updateQty(${item.product_id}, ${item.quantity + 1})">+</button>
+            </td>
+            <td>R ${(item.price * item.quantity).toFixed(2)}</td>
+            <td><button class="remove-btn" onclick="removeItem(${item.product_id})">Remove</button></td>
+          </tr>
+        `).join('');
+
+        const itemCount = data.items.reduce((s, i) => s + i.quantity, 0);
+
+        content.innerHTML = `
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th></th><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Items (${itemCount})</span><span>R ${data.total}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+            <div class="summary-total"><span>Total</span><span>R ${data.total}</span></div>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+              Proceed to Checkout
+            </button>
+          </div>`;
+      } catch (e) {
+        content.innerHTML = '<div class="cart-empty">Could not load cart. Is XAMPP running?</div>';
+      }
+    }
+
+    async function updateQty(productId, newQty) {
+      if (newQty < 1) { removeItem(productId); return; }
+      await fetch('api/cart.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId, quantity: newQty })
+      });
+      loadCart();
+    }
+
+    async function removeItem(productId) {
+      await fetch('api/cart.php', {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId })
+      });
+      loadCart();
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox — I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .inbox-wrap { 
+                  max-width: 1000px; 
+                  margin: 100px auto; 
+                  padding: 0 16px;
+                  display: grid; 
+                  grid-template-columns: 300px 1fr; 
+                  gap: 0;
+                  background: #1a1a1a; 
+                  border-radius: 12px; 
+                  overflow: hidden;
+                  border: 1px solid #2a2a2a; 
+                  min-height: 600px; 
+                }
+    /* Conversation list */
+    .conv-list { 
+                border-right: 1px solid #2a2a2a; 
+                overflow-y: auto; 
+    }
+    .conv-list-header { 
+                padding: 16px; 
+                border-bottom: 1px solid #2a2a2a;
+                color: #BBDA52; 
+                font-weight: 700; 
+                font-size: 15px;
+               }
+    .conv-item { 
+                padding: 14px 16px; 
+                cursor: pointer; 
+                border-bottom: 1px solid #1f1f1f;
+                transition:  0.15s; 
+              }
+    .conv-item:hover, .conv-item.active { 
+                background: #222; 
+              }
+    .conv-item-title { 
+                color: #fff; 
+                font-size: 13px; 
+                font-weight: 600;
+                white-space: nowrap; 
+                overflow: hidden; 
+                text-overflow: 
+                ellipsis; 
+              }
+    .conv-item-meta  { 
+                color: #666; 
+                font-size: 11px; 
+                margin-top: 3px;
+                white-space: nowrap; 
+                overflow: hidden; 
+                text-overflow: 
+                ellipsis; 
+              }
+    .conv-unread { 
+                display: inline-block; 
+                background: #BBDA52; 
+                color: #222;
+                border-radius: 10px; 
+                padding: 1px 7px; 
+                font-size: 10px;
+                font-weight: 700; 
+                float: right; 
+                margin-top: 2px; 
+              }
+    /* Chat area */
+    .chat-area { 
+            display: flex; 
+            flex-direction: column; 
+          }
+    .chat-header { 
+                padding: 16px;
+                border-bottom: 1px solid #2a2a2a;
+                color: #fff; 
+                font-weight: 600; 
+                font-size: 14px; 
+              }
+    .chat-messages { 
+                flex: 1; 
+                overflow-y: auto; 
+                padding: 16px;
+                display: flex; 
+                flex-direction: column; 
+                gap: 10px; 
+                min-height: 400px; 
+              }
+    .msg { 
+              max-width: 70%; 
+              padding: 10px 14px; 
+              border-radius: 12px; 
+              font-size: 13px; 
+              line-height: 1.5; 
+            }
+    .msg-sent     { 
+              background: var(--primary-color); 
+              color: var(--primary-text); 
+              align-self: flex-end; 
+              border-bottom-right-radius: 4px; 
+            }
+    .msg-received { 
+              background: #2a2a2a; 
+              color:var(--white-color); 
+              align-self: flex-start; 
+              border-bottom-left-radius: 4px; 
+            }
+    .msg-name { 
+              font-size: 11px; 
+              color: #888; 
+              margin-bottom: 3px; 
+            }
+    .msg-time { 
+              font-size: 10px; 
+              color: #888; 
+              margin-top: 4px; 
+              text-align: right; 
+            }
+    .chat-input { 
+              padding: 12px 16px; 
+              border-top: 1px solid #2a2a2a;
+              display: flex; 
+              gap: 8px; 
+            }
+    .chat-input textarea { 
+              flex: 1; 
+              background: #2a2a2a; 
+              border: 1px solid #333;
+              border-radius: 8px; 
+              color: var(--white-color); 
+              padding: 10px;
+              font-family: inherit; 
+              font-size: 13px; 
+              resize: none; 
+            }
+    .chat-input button { 
+              padding: 10px 18px; 
+              background: var(--primary-color); 
+              color: var(--primary-text);
+              border: none; 
+              border-radius: 8px; 
+              font-weight: 700;
+              cursor: pointer; 
+              font-size: 13px; 
+            }
+    .empty-chat { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            flex: 1; 
+            color: #444; 
+            flex-direction: column; 
+            gap: 8px;
+           }
+    .empty-chat i { 
+      font-size: 2.5rem; 
+    }
+    @media (max-width: 640px) {
+      .inbox-wrap { 
+        grid-template-columns: 1fr; 
+      }
+      .conv-list { 
+        max-height: 200px; 
+        border-right: none; 
+        border-bottom: 1px solid #2a2a2a; 
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div style="max-width:1000px;margin:80px auto 8px;padding:0 16px;">
+    <h2 style="color:#BBDA52;">Inbox</h2>
+  </div>
+
+  <div class="inbox-wrap">
+    <!-- Conversation list -->
+    <div class="conv-list">
+      <div class="conv-list-header">Messages</div>
+      <div id="conv-list-body">
+        <div style="padding:24px;color:#555;text-align:center;">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Chat area -->
+    <div class="chat-area" id="chat-area">
+      <div class="empty-chat">
+        <i class="ri-chat-3-line"></i>
+        <span>Select a conversation</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    let currentConvId = null;
+    let currentUserId = null;
+    let pollInterval  = null;
+
+    // Get current user ID from session check
+    async function init() {
+      const res  = await fetch('test_session.php', { credentials: 'include' });
+      const data = await res.json();
+      if (!data.user_id || data.user_id === 'NOT SET') {
+        window.location.href = 'Sign_Up.html'; return;
+      }
+      currentUserId = parseInt(data.user_id);
+      loadConversations();
+
+      // Check URL for conversation_id param
+      const params = new URLSearchParams(window.location.search);
+      const convId = params.get('conversation_id');
+      if (convId) openConversation(parseInt(convId));
+    }
+
+    async function loadConversations() {
+      const res   = await fetch('api/messages.php?list=1', { credentials: 'include' });
+      const convs = await res.json();
+      const body  = document.getElementById('conv-list-body');
+
+      if (!convs.length) {
+        body.innerHTML = '<div style="padding:24px;color:#555;text-align:center;">No conversations yet.</div>';
+        return;
+      }
+
+      body.innerHTML = convs.map(c => `
+        <div class="conv-item ${c.id == currentConvId ? 'active' : ''}"
+             onclick="openConversation(${c.id})">
+          <div class="conv-item-title">
+            ${c.product_title}
+            ${c.unread > 0 ? `<span class="conv-unread">${c.unread}</span>` : ''}
+          </div>
+          <div class="conv-item-meta">
+            ${c.buyer_id == currentUserId ? c.seller_name : c.buyer_name} ·
+            ${c.last_message ? c.last_message.substring(0,40) + (c.last_message.length > 40 ? '…' : '') : 'No messages yet'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function openConversation(convId) {
+      currentConvId = convId;
+      if (pollInterval) clearInterval(pollInterval);
+      await loadMessages();
+      pollInterval = setInterval(loadMessages, 3000); 
+      loadConversations(); // refresh unread counts
+    }
+
+    async function loadMessages() {
+      const res  = await fetch(`api/messages.php?conversation_id=${currentConvId}`, { credentials: 'include' });
+      const msgs = await res.json();
+
+      if (msgs.error) { window.location.href = 'Sign_Up.html'; return; }
+
+      const area = document.getElementById('chat-area');
+      const productTitle = document.querySelector(`.conv-item[onclick="openConversation(${currentConvId})"] .conv-item-title`)?.textContent?.trim() || 'Conversation';
+
+      area.innerHTML = `
+        <div class="chat-header">💬 ${productTitle.replace(/\d+/g,'').trim()}</div>
+        <div class="chat-messages" id="chat-msgs">
+          ${msgs.length ? msgs.map(m => `
+            <div>
+              ${m.sender_id != currentUserId ? `<div class="msg-name">${m.sender_name}</div>` : ''}
+              <div class="msg ${m.sender_id == currentUserId ? 'msg-sent' : 'msg-received'}">
+                ${m.body}
+                <div class="msg-time">${new Date(m.sent_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>
+              </div>
+            </div>
+          `).join('') : '<div style="color:#555;text-align:center;margin-top:40px;">No messages yet. Say hello!</div>'}
+        </div>
+        <div class="chat-input">
+          <textarea id="msg-input" rows="2" placeholder="Type a message…"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+          <button onclick="sendMessage()"><i class="ri-send-plane-fill"></i></button>
+        </div>`;
+
+      // Scroll to bottom
+      const msgs_el = document.getElementById('chat-msgs');
+      if (msgs_el) msgs_el.scrollTop = msgs_el.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('msg-input');
+      const text  = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await fetch('api/messages.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ conversation_id: currentConvId, body: text })
+      });
+      loadMessages();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .success-wrapper { 
+      max-width: 620px; 
+      margin: 120px auto; 
+      padding: 0 16px; 
+    }
+    .success-card { 
+      background: #1a1a1a; 
+      border-radius: 12px; 
+      padding: 40px; 
+      text-align: center; 
+    }
+    .success-icon { 
+      font-size: 4rem; 
+      color: var(--primary-color);
+      display: block; 
+      margin-bottom: 16px; 
+    }
+    h2 { 
+      color: var(--primary-color); 
+      margin-bottom: 12px; 
+    }
+    p  { 
+      color: #ccc; 
+      line-height: 1.7; 
+      margin-bottom: 8px; 
+      font-size: 14px; 
+    }
+    .order-id { 
+      color: #fff; 
+      font-weight: 700; 
+      font-size: 1.1rem; 
+      margin: 16px 0; 
+    }
+    .escrow-status { 
+      background: #1a2e1a; 
+      border: 1px solid #2d5a2d; 
+      border-radius: 8px;
+      padding: 16px; 
+      margin: 24px 0; 
+      text-align: left; 
+    }
+    .escrow-status h4 { 
+      color: #6fcf6f; 
+      margin-bottom: 12px; 
+      font-size: 14px; 
+    }
+    .status-step { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      margin-bottom: 10px; 
+      font-size: 13px; 
+    }
+    .step-dot { 
+      width: 10px; 
+      height: 10px; 
+      border-radius: 50%; 
+      flex-shrink: 0; 
+    }
+    .step-dot.active { 
+      background: var(--primary-color); 
+    }
+    .step-dot.done   { 
+      background: #6fcf6f; 
+    }
+    .step-dot.waiting{ 
+      background: #444; 
+    }
+    .step-label { 
+      color: #aaa; 
+    }
+    .step-label.active { 
+      color: #fff; 
+      font-weight: 600; 
+    }
+    .actions { 
+      display: flex; 
+      gap: 12px; 
+      justify-content: center; 
+      margin-top: 24px; 
+      flex-wrap: wrap; 
+    }
+    .btn-primary { 
+      padding: 12px 24px; 
+      background: var(--primary-color); 
+      color: #333;
+      font-weight: 700; 
+      border: none; 
+      border-radius: 6px; 
+      font-size: 14px;
+      cursor: pointer; 
+      font-family: inherit; 
+      transition: 0.2s; 
+    }
+    .btn-primary:hover { 
+      background: #a8c444; 
+    }
+    .btn-secondary { 
+      padding: 12px 24px; 
+      background: #333; 
+      color: #fff;
+      font-weight: 700; 
+      border: none; 
+      border-radius: 6px; 
+      font-size: 14px;
+      cursor: pointer; 
+      font-family: inherit; 
+      transition: 0.2s; 
+    }
+    .btn-secondary:hover { 
+      background: #555; 
+    }
+    .btn-danger { 
+      padding: 12px 24px; 
+      background: #c0392b; 
+      color: #fff;
+      font-weight: 700; 
+      border: none; 
+      border-radius: 6px; 
+      font-size: 14px;
+      cursor: pointer; 
+      font-family: inherit; 
+      transition: 0.2s; 
+    }
+    .btn-danger:hover { 
+      background: #e74c3c; 
+    }
+    .dispute-form { 
+      background: #2a1a1a; 
+      border: 1px solid #5a2d2d; 
+      border-radius: 8px;
+      padding: 16px; 
+      margin-top: 16px; 
+      display: none; 
+      text-align: left; 
+    }
+    .dispute-form label { 
+      display: block; 
+      color: #ccc; 
+      font-size: 13px; 
+      margin-bottom: 6px; 
+    }
+    .dispute-form textarea { 
+      width: 100%; 
+      padding: 10px; 
+      background: #1a1a1a; 
+      border: 1px solid #444;
+      border-radius: 4px; 
+      color: #fff; 
+      font-family: inherit; 
+      box-sizing: border-box; 
+    }
+    .feedback { 
+      padding: 12px; 
+      border-radius: 6px; 
+      margin-top: 12px; 
+      display: none; 
+      font-size: 14px; 
+    }
+    .feedback.success { 
+      background: #1e4d2b; 
+      color: #a8e6b8; 
+      display: block; 
+    }
+    .feedback.error   { 
+      background: #4d1e1e; 
+      color: #e6a8a8; 
+      display: block; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="I Got A Plug Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="success-wrapper">
+    <div class="success-card">
+      <i class="ri-shield-check-line success-icon"></i>
+      <h2>Payment Received!</h2>
+      <p>Your funds are safely held in escrow.</p>
+      <div class="order-id" id="order-ref">Order #—</div>
+
+      <!-- Escrow status tracker -->
+      <div class="escrow-status">
+        <h4>🔒 Escrow Status</h4>
+        <div class="status-step">
+          <div class="step-dot done"></div>
+          <div class="step-label">Payment received — funds held in escrow</div>
+        </div>
+        <div class="status-step">
+          <div class="step-dot active"></div>
+          <div class="step-label active">Waiting for seller to ship (up to 3 days)</div>
+        </div>
+        <div class="status-step">
+          <div class="step-dot waiting"></div>
+          <div class="step-label">You confirm delivery</div>
+        </div>
+        <div class="status-step">
+          <div class="step-dot waiting"></div>
+          <div class="step-label">Funds released to seller</div>
+        </div>
+      </div>
+
+      <p>Once your order arrives, click <strong style="color:#fff;">Confirm Delivery</strong> to release payment to the seller.</p>
+      <p>If there's a problem, click <strong style="color:#e6a8a8;">Raise a Dispute</strong> to freeze funds until resolved.</p>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="confirmDelivery()">✓ Confirm Delivery</button>
+        <button class="btn-secondary" onclick="window.location.href='Categories.html'">Continue Shopping</button>
+        <button class="btn-danger" onclick="toggleDispute()">⚠ Raise a Dispute</button>
+      </div>
+
+      <!-- Dispute form -->
+      <div class="dispute-form" id="dispute-form">
+        <label>Reason for dispute *</label>
+        <textarea id="dispute-reason" rows="4"
+          placeholder="e.g. Item not received, item damaged, item not as described…"></textarea>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn-danger" onclick="submitDispute()">Submit Dispute</button>
+          <button class="btn-secondary" onclick="toggleDispute()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    const params  = new URLSearchParams(window.location.search);
+    const orderId = parseInt(params.get('order_id') || '0');
+
+    if (orderId) {
+      document.getElementById('order-ref').textContent = `Order #${orderId}`;
+    }
+
+    function showFeedback(msg, type) {
+      const el = document.getElementById('feedback');
+      el.textContent  = msg;
+      el.className    = `feedback ${type}`;
+    }
+
+    async function confirmDelivery() {
+      if (!confirm('Confirm that you have received your order? This will release funds to the seller.')) return;
+      try {
+        const res  = await fetch('api/escrow.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'confirm_delivery', order_id: orderId })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showFeedback('✓ Delivery confirmed! Funds have been released to the seller. Thank you!', 'success');
+          document.querySelector('.escrow-status').innerHTML = `
+            <h4>✅ Escrow Complete</h4>
+            <p style="color:#6fcf6f;font-size:13px;">Funds have been released to the seller. Your order is complete!</p>`;
+        } else {
+          showFeedback(data.error || 'Could not confirm delivery.', 'error');
+        }
+      } catch {
+        showFeedback('Network error. Please try again.', 'error');
+      }
+    }
+
+    function toggleDispute() {
+      const form = document.getElementById('dispute-form');
+      form.style.display = form.style.display === 'none' || form.style.display === '' ? 'block' : 'none';
+    }
+
+    async function submitDispute() {
+      const reason = document.getElementById('dispute-reason').value.trim();
+      if (!reason) { alert('Please describe the problem.'); return; }
+      try {
+        const res  = await fetch('api/escrow.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'dispute', order_id: orderId, reason })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showFeedback('⚠ Dispute opened. Funds are frozen. Our team will contact you within 24 hours.', 'error');
+          document.getElementById('dispute-form').style.display = 'none';
+        } else {
+          showFeedback(data.error || 'Could not open dispute.', 'error');
+        }
+      } catch {
+        showFeedback('Network error. Please try again.', 'error');
+      }
+    }
+  </script>
+</body>
+</html>

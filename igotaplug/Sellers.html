@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+   
+</head>
+<body>
+   <nav >
+    <div class="nav-header">
+      <div class="nav-logo">
+        <a href="#">
+          <img src="Logo/NameLogo.png" alt="I Got A Plug Logo">
+        </a>
+
+      </div>
+      <div class="nav-menubtn" id="menu-btn">
+        <i class="ri-menu-4-line"></i>
+      </div>
+
+    </div>
+   <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+<div class="container">
+    <h1>Our Featured Sellers</h1>
+    <div class="grid" id="seller-grid"></div>
+</div>
+
+<script>
+
+const sellers = [
+    {
+        id: 1,
+        name: "Charlotte Green",
+        avatar: "Sellers/Charlotte.jpg",
+        rating: 4.8,
+        description: "Handcrafted ceramic goods inspired by minimalist nature designs. Every piece is unique, durable, and dishwasher safe.",
+        reviews: [
+            { text: "Absolutely beautiful mug! Fast shipping.", author: "Sarah M." },
+            { text: "High quality work. Will buy again.", author: "John D." }
+        ]
+    },
+    {
+        id: 2,
+        name: "Bob Brown",
+        avatar: "Sellers/Bob.jpg",
+        rating: 5.0,
+        description: "Curated mid-century modern home decor and rare collectibles. Bringing history back into modern living spaces.",
+        reviews: [
+            { text: "The clock arrived safely and works perfectly.", author: "Robert K." }
+        ]
+    },
+    {
+        id: 3,
+        name: "Clara Vince",
+        avatar: "Sellers/Clara.jpg",
+        rating: 4.0,
+        description: "Vintage vinyl records and music memorabilia. A treasure trove for audiophiles and collectors alike.",
+        reviews: [
+            { text: "The Vintage Vinyl Record set is amazing!", author: "Suzane B." }
+        ]
+    },
+    {
+        id: 4,
+        name: "Daniel De Wet",
+        avatar: "Sellers/Daniel.jpg",
+        rating: 4.8,
+        description: "Custom automotive tools and accessories. Quality craftsmanship for mechanics and car enthusiasts.",
+        reviews: [
+            { text: "Socket Wrench is great!", author: "Danny J." }
+        ]
+    },
+    {
+        id: 5,
+        name: "Josephine Smith",
+        avatar: "Sellers/Josephine.jpg",
+        rating: 3.9,
+        description: "Preloved designer fashion and accessories. Sustainable style with a curated selection of high-end brands.",
+        reviews: [
+            { text: "The preloved items are in excellent condition.", author: "Kim K." }
+        ]
+    }
+];
+
+function renderSellers() {
+    const grid = document.getElementById('seller-grid');
+    
+    grid.innerHTML = sellers.map(seller => `
+        <div class="card">
+            <div class="profile">
+                <img class="avatar" src="${seller.avatar}" alt="${seller.name}">
+                <div class="info">
+                    <h3>${seller.name}</h3>
+                    <div class="stars">★ ${seller.rating} / 5.0</div>
+                </div>
+            </div>
+            <p class="desc">${seller.description}</p>
+            <div class="reviews-section">
+                <h4>Recent Reviews</h4>
+                ${seller.reviews.map(rev => `
+                    <div class="review-item">
+                        "${rev.text}"
+                        <span class="review-meta">- ${rev.author}</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+
+renderSellers();
+</script>
+
+</body>
+</html>

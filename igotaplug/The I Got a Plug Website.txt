@@ -1,0 +1,20 @@
+The "I Got a Plug" Website 
+
+1. Create the landing page, with the options of buyer or seller with signup and log in forms
+Seller sign up form should have:
+- Personal information input areas
+- Choose category of what they are selling (drop down option) 
+-List items sold
+-Asking price( we are bringing the negotiation culture of traditional flea markets) 
+-Insert pictures 
+-Insert banking information (So that money is transferred to their account, after percentage is taken obvi) 
+
+For Buyers:
+-Personal details
+2. Make a way to verify email
+3. The website should have search engine, so customers don't spend time scrolling through options. I should have tables of categories and items. 
+4. Verify seller and buyer with ID and Picture (Like Tinder) 
+5. Implement escrow payment gateway ( for secure payments) 
+6. Implement messaging gateway, for price negotiation-- strictly forbid negotiations outside the app as they may be scammed.
+7. Electronic proof of delivery 
+8. Rating system for customer feedback 

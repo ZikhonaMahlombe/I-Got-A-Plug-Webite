@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews — I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .reviews-wrap { 
+      max-width: 700px; 
+      margin: 100px auto; 
+      padding: 0 16px; 
+    }
+    h2 { 
+      color: #BBDA52; 
+      margin-bottom: 8px; 
+    }
+    .seller-info { 
+      background: #1a1a1a; 
+      border-radius: 10px; 
+      padding: 20px;
+      display: flex; 
+      align-items: center; 
+      gap: 16px; 
+      margin-bottom: 24px;
+      border: 1px solid #2a2a2a; 
+    }
+    .seller-avatar { 
+      width: 64px; 
+      height: 64px; 
+      border-radius: 50%; 
+      object-fit: cover; 
+      background: #333; 
+    }
+    .seller-name { 
+      color: #fff; 
+      font-size: 18px; 
+      font-weight: 700; 
+    }
+    .seller-rating { 
+      color: #f0b429; 
+      font-size: 14px; 
+      margin-top: 4px; 
+    }
+    .verified-badge { 
+      display: inline-block; 
+      background: #1a2e1a; 
+      color: #6fcf6f;
+      border-radius: 20px; 
+      padding: 2px 10px; 
+      font-size: 11px;
+      font-weight: 700; margin-left: 8px; 
+    }
+    /* Write review */
+    .write-review { 
+      background: #1a1a1a; 
+      border-radius: 10px; 
+      padding: 20px;
+      margin-bottom: 24px; 
+      border: 1px solid #2a2a2a; 
+    }
+    .write-review h3 { 
+      color: #BBDA52; 
+      margin-bottom: 16px; 
+      font-size: 15px; 
+    }
+    .star-row { 
+      display: flex; 
+      gap: 6px; 
+      margin-bottom: 14px; 
+    }
+    .star { 
+      font-size: 2rem; 
+      cursor: pointer; 
+      color: #333; 
+      transition: color 0.1s; 
+    }
+    .star.active { 
+      color: #f0b429; 
+    }
+    textarea { 
+      width: 100%; 
+      padding: 10px 12px; 
+      background: #2a2a2a; 
+      border: 1px solid #333;
+      border-radius: 6px; 
+      color: #fff; 
+      font-family: inherit; 
+      font-size: 13px;
+      resize: vertical; 
+      box-sizing: border-box; 
+    }
+    .btn { 
+      padding: 10px 24px; 
+      background: #BBDA52; 
+      color: #222; font-weight: 700;
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-family: inherit;
+      font-size: 14px; 
+      margin-top: 10px; 
+      transition: 0.2s; 
+    }
+    .btn:hover { 
+      background: #a8c444; 
+    }
+    .btn:disabled { 
+      background: #555; 
+      cursor: not-allowed; 
+    }
+    /* Review cards */
+    .review-card { 
+      background: #1a1a1a; 
+      border-radius: 10px; 
+      padding: 16px;
+      margin-bottom: 12px; 
+      border: 1px solid #2a2a2a; 
+    }
+    .review-header { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: flex-start;
+      margin-bottom: 8px; 
+    }
+    .review-buyer { 
+      color: #fff; 
+      font-weight: 600; 
+      font-size: 14px; 
+    }
+    .review-date  { 
+      color: #555; 
+      font-size: 12px; 
+    }
+    .review-stars { 
+      color: #f0b429; 
+      font-size: 14px; 
+      margin-bottom: 6px; 
+    }
+    .review-body  { 
+      color: #aaa; 
+      font-size: 13px; 
+      line-height: 1.6; 
+    }
+    .no-reviews   { 
+      text-align: center; 
+      padding: 40px; 
+      color: #555; 
+    }
+    .no-reviews i { 
+      font-size: 2.5rem; 
+      display: block; 
+      margin-bottom: 8px;
+     }
+    .feedback { 
+      padding: 10px 14px; 
+      border-radius: 6px; 
+      margin-top: 8px; 
+      font-size: 13px; 
+      display: none; 
+    }
+    .feedback.success { 
+      background: #1e4d2b; 
+      color: #6fcf6f; 
+      display: block; 
+    }
+    .feedback.error   { 
+      background: #4d1e1e; 
+      color: #e6a8a8; 
+      display: block; 
+    }
+    .avg-score { 
+      font-size: 2.5rem; 
+      font-weight: 700; 
+      color: #f0b429; 
+    }
+    .avg-label { 
+      color: #666; 
+      font-size: 12px; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="reviews-wrap">
+    <div id="seller-info-area"></div>
+    <div id="write-review-area"></div>
+    <h3 style="color:#BBDA52;margin-bottom:16px;" id="reviews-heading">Reviews</h3>
+    <div id="reviews-list"></div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    const params   = new URLSearchParams(window.location.search);
+    const sellerId = parseInt(params.get('seller_id') || '0');
+    let selectedRating = 0;
+    let currentUserId  = null;
+
+    if (!sellerId) window.location.href = 'Sellers.html';
+
+    async function init() {
+      // Get current user
+      const sessRes  = await fetch('test_session.php', { credentials: 'include' });
+      const sessData = await sessRes.json();
+      currentUserId  = parseInt(sessData.user_id) || null;
+
+      loadReviews();
+    }
+
+    async function loadReviews() {
+      const res  = await fetch(`api/reviews.php?seller_id=${sellerId}`, { credentials: 'include' });
+      const data = await res.json();
+
+      // Seller info
+      document.getElementById('seller-info-area').innerHTML = `
+        <div class="seller-info">
+          <img class="seller-avatar" src="Sellers/seller_${sellerId}.jpg"
+               onerror="this.src='images/placeholder.jpg'" alt="Seller">
+          <div>
+            <div class="seller-name">
+              Seller #${sellerId}
+              <span class="verified-badge">✓ Verified</span>
+            </div>
+            <div class="seller-rating">
+              ${data.average
+                ? `${'★'.repeat(Math.round(data.average))}${'☆'.repeat(5-Math.round(data.average))}
+                   <strong>${data.average}</strong> / 5.0 &nbsp;·&nbsp; ${data.total} review${data.total != 1 ? 's' : ''}`
+                : 'No reviews yet'}
+            </div>
+          </div>
+          ${data.average ? `<div style="margin-left:auto;text-align:center;">
+            <div class="avg-score">${data.average}</div>
+            <div class="avg-label">${data.total} reviews</div>
+          </div>` : ''}
+        </div>`;
+
+      // Write review form (only for logged-in non-sellers)
+      if (currentUserId && currentUserId !== sellerId) {
+        document.getElementById('write-review-area').innerHTML = `
+          <div class="write-review">
+            <h3>Leave a Review</h3>
+            <div class="star-row" id="star-row">
+              ${[1,2,3,4,5].map(n => `<span class="star" onclick="setRating(${n})">★</span>`).join('')}
+            </div>
+            <textarea id="review-body" rows="3" placeholder="Share your experience with this seller…"></textarea>
+            <div class="feedback" id="review-feedback"></div>
+            <button class="btn" onclick="submitReview()">Submit Review</button>
+          </div>`;
+      }
+
+      // Reviews heading
+      document.getElementById('reviews-heading').textContent =
+        `${data.total} Review${data.total != 1 ? 's' : ''}`;
+
+      // Reviews list
+      const list = document.getElementById('reviews-list');
+      if (!data.reviews.length) {
+        list.innerHTML = `<div class="no-reviews"><i class="ri-star-line"></i>No reviews yet. Be the first!</div>`;
+        return;
+      }
+
+      list.innerHTML = data.reviews.map(r => `
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-buyer">${r.buyer_name}</div>
+            <div class="review-date">${new Date(r.created_at).toLocaleDateString('en-ZA', {day:'numeric',month:'short',year:'numeric'})}</div>
+          </div>
+          <div class="review-stars">
+            ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+            <span style="color:#888;font-size:12px;"> ${r.rating}/5</span>
+          </div>
+          ${r.body ? `<div class="review-body">${r.body}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function setRating(n) {
+      selectedRating = n;
+      document.querySelectorAll('.star').forEach((s, i) =>
+        s.classList.toggle('active', i < n)
+      );
+    }
+
+    async function submitReview() {
+      const feedback = document.getElementById('review-feedback');
+      const body     = document.getElementById('review-body').value.trim();
+      feedback.style.display = 'none';
+
+      if (!selectedRating) {
+        feedback.textContent = 'Please select a star rating.';
+        feedback.className   = 'feedback error';
+        return;
+      }
+
+      const res  = await fetch('api/reviews.php', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seller_id: sellerId, rating: selectedRating, body })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        feedback.textContent = data.message;
+        feedback.className   = 'feedback success';
+        document.getElementById('review-body').value = '';
+        selectedRating = 0;
+        document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+        loadReviews();
+      } else {
+        feedback.textContent = data.error || 'Could not submit review.';
+        feedback.className   = 'feedback error';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

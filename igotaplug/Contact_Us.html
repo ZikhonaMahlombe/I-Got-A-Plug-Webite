@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Got A Plug — Contact Us</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo">
+        <a href="#"><img src="Logo/NameLogo.png" alt="I Got A Plug Logo"></a>
+      </div>
+      <div class="nav-menubtn" id="menu-btn">
+        <i class="ri-menu-4-line"></i>
+      </div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="contact-form" style="margin-top:100px;">
+    <h2>Contact Us</h2>
+
+    <div id="contact-feedback" style="display:none;padding:10px;border-radius:4px;margin-bottom:12px;"></div>
+
+    <div>
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone">
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+      <button id="contact-submit" onclick="sendMessage()">Submit</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    async function sendMessage() {
+      const btn      = document.getElementById('contact-submit');
+      const feedback = document.getElementById('contact-feedback');
+
+      const data = new FormData();
+      data.append('name',    document.getElementById('name').value.trim());
+      data.append('email',   document.getElementById('email').value.trim());
+      data.append('phone',   document.getElementById('phone').value.trim());
+      data.append('message', document.getElementById('message').value.trim());
+
+      btn.disabled    = true;
+      btn.textContent = 'Sending…';
+
+      try {
+        const res  = await fetch('api/contact.php', { method: 'POST', body: data });
+        const json = await res.json();
+
+        if (json.success) {
+          feedback.textContent = json.message;
+          feedback.style.background = '#d4edda';
+          feedback.style.color      = '#155724';
+          // Clear fields
+          ['name','email','phone','message'].forEach(id =>
+            document.getElementById(id).value = ''
+          );
+        } else {
+          feedback.textContent = json.error || 'Something went wrong.';
+          feedback.style.background = '#f8d7da';
+          feedback.style.color      = '#721c24';
+        }
+        feedback.style.display = 'block';
+      } catch {
+        feedback.textContent   = 'Network error — please try again.';
+        feedback.style.display = 'block';
+      } finally {
+        btn.disabled    = false;
+        btn.textContent = 'Submit';
+      }
+    }
+  </script>
+</body>
+</html>

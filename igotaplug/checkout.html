@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-wrapper { 
+      max-width: 900px; 
+      margin: 100px auto; 
+      padding: 0 16px;
+      display: grid; 
+      grid-template-columns: 1fr 380px; 
+      gap: 32px; 
+    }
+    @media (max-width: 768px) { .checkout-wrapper { 
+      grid-template-columns: 1fr; 
+    } }
+    h2 { 
+      color: var(--primary-color); 
+      margin-bottom: 24px; 
+    }
+    h3 { 
+      color: var(--primary-color); 
+      margin-bottom: 16px; 
+      font-size: 16px; 
+    }
+    .section-box { 
+      background: #1a1a1a; 
+      border-radius: 8px; 
+      padding: 24px; 
+      margin-bottom: 24px; 
+    }
+    .form-group { 
+      margin-bottom: 16px; 
+    }
+    .form-group label { 
+      display: block; 
+      color: #ccc; 
+      font-size: 13px; 
+      margin-bottom: 6px; 
+      font-weight: 600; 
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; 
+      padding: 10px 12px; 
+      border: 1px solid #444; 
+      border-radius: 6px;
+      background: #2a2a2a; 
+      color: #fff; 
+      font-family: inherit; 
+      font-size: 14px; 
+      box-sizing: border-box; 
+    }
+    .form-row { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 12px; 
+    }
+    .order-item { 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      margin-bottom: 12px; 
+    }
+    .order-item img { 
+      width: 56px; 
+      height: 56px; 
+      object-fit: cover; 
+      border-radius: 6px; 
+      flex-shrink: 0; 
+    }
+    .order-item-title { 
+      color: #fff; 
+      font-size: 14px; 
+      font-weight: 600; 
+    }
+    .order-item-meta  { 
+      color: #888; 
+      font-size: 12px; 
+    }
+    .order-item-price { 
+      color: var(--primary-color); 
+      font-weight: 700; 
+      white-space: nowrap; 
+    }
+    .divider { 
+      border: none; 
+      border-top: 1px solid #333; 
+      margin: 16px 0; 
+    }
+    .total-row { 
+      display: flex; 
+      justify-content: space-between; 
+      color: #ccc; 
+      margin-bottom: 8px; 
+      font-size: 14px; 
+    }
+    .total-final { 
+      display: flex; 
+      justify-content: space-between; 
+      color: #fff;
+      font-size: 18px; 
+      font-weight: 700; 
+      margin-top: 12px; 
+    }
+    .pay-btn { 
+      display: block; 
+      width: 100%;
+      margin-top: 20px; 
+      padding: 14px;
+      background: var(--primary-color); 
+      color: #333; font-weight: 700;
+      font-size: 16px; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer;
+      font-family: inherit; 
+      transition: 0.2s; 
+    }
+    .pay-btn:hover { 
+      background: #a8c444; 
+    }
+    .pay-btn:disabled { 
+      background: #555; 
+      cursor: not-allowed; 
+    }
+    .escrow-box { 
+      background: #1a2e1a; 
+      border: 1px solid #2d5a2d; 
+      border-radius: 8px;
+      padding: 16px; 
+      margin-bottom: 20px; 
+    }
+    .escrow-box h4 { 
+      color: #6fcf6f; 
+      margin-bottom: 8px; 
+      font-size: 14px; 
+    }
+    .escrow-step { 
+      display: flex; 
+      align-items: flex-start; 
+      gap: 10px;
+      margin-bottom: 8px; 
+      font-size: 13px; 
+      color: #aaa; 
+    }
+    .escrow-num {
+      background: var(--primary-color); 
+      color: #333; 
+      width: 20px; 
+      height: 20px;
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-weight: 700; 
+      font-size: 11px; 
+      flex-shrink: 0; 
+      margin-top: 1px; 
+    }
+    .error-box { 
+      background: #4d1e1e; 
+      color: #e6a8a8; 
+      padding: 12px; 
+      border-radius: 6px;
+      margin-bottom: 16px; 
+      display: none; 
+    }
+    .loading { 
+      color: #888; 
+      text-align: center; 
+      padding: 40px; 
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="I Got A Plug Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div style="max-width:900px;margin:100px auto 0;padding:0 16px;">
+    <h2>Checkout</h2>
+  </div>
+
+  <div class="checkout-wrapper">
+    <!-- LEFT: Shipping -->
+    <div>
+      <!-- Escrow explanation -->
+      <div class="escrow-box">
+        <h4>🔒 Protected by Escrow</h4>
+        <div class="escrow-step">
+          <div class="escrow-num">1</div>
+          <div>You pay — funds are held securely by I Got A Plug</div>
+        </div>
+        <div class="escrow-step">
+          <div class="escrow-num">2</div>
+          <div>Seller ships your order within 3 business days</div>
+        </div>
+        <div class="escrow-step">
+          <div class="escrow-num">3</div>
+          <div>You confirm receipt — funds released to seller</div>
+        </div>
+        <div class="escrow-step">
+          <div class="escrow-num">4</div>
+          <div>Dispute? Open a case — funds held until resolved</div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>Shipping Information</h3>
+        <div id="error-box" class="error-box"></div>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="ship-name" placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="ship-email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="ship-phone" placeholder="082 000 0000">
+        </div>
+        <div class="form-group">
+          <label>Street Address *</label>
+          <input type="text" id="ship-street" placeholder="12 Main Street">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="ship-city" placeholder="Johannesburg">
+          </div>
+          <div class="form-group">
+            <label>Postal Code *</label>
+            <input type="text" id="ship-postal" placeholder="2000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Province *</label>
+          <select id="ship-province">
+            <option value="">— Select Province —</option>
+            <option>Gauteng</option>
+            <option>Western Cape</option>
+            <option>KwaZulu-Natal</option>
+            <option>Eastern Cape</option>
+            <option>Limpopo</option>
+            <option>Mpumalanga</option>
+            <option>North West</option>
+            <option>Free State</option>
+            <option>Northern Cape</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Order Notes (optional)</label>
+          <textarea id="ship-notes" rows="3" placeholder="Any special instructions…"></textarea>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>Payment Method</h3>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="https://www.payfast.co.za/assets/images/payfast-logo.svg"
+               onerror="this.style.display='none'"
+               alt="PayFast" style="height:32px;background:#fff;padding:4px 8px;border-radius:4px;">
+          <div>
+            <div style="font-weight:600;color:#fff;font-size:14px;">PayFast — Secure Escrow Payment</div>
+            <div style="font-size:12px;color:#888;">Card, EFT, SnapScan, Zapper & more · Funds held in escrow</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Order summary -->
+    <div>
+      <div class="section-box">
+        <h3>Order Summary</h3>
+        <div id="order-items" class="loading">Loading…</div>
+        <hr class="divider">
+        <div class="total-row"><span>Subtotal</span><span id="subtotal">R 0.00</span></div>
+        <div class="total-row"><span>Escrow fee</span><span>Free</span></div>
+        <div class="total-row"><span>Shipping</span><span>Arranged with seller</span></div>
+        <div class="total-final"><span>Total</span><span id="order-total">R 0.00</span></div>
+        <button class="pay-btn" id="pay-btn" onclick="placeOrder()">
+          🔒 Pay Securely with Escrow
+        </button>
+        <p style="font-size:11px;color:#666;text-align:center;margin-top:10px;">
+          Your payment is held safely until you confirm delivery.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PayFast hidden form -->
+  <form id="payfast-form" action="https://sandbox.payfast.co.za/eng/process" method="POST" style="display:none;">
+    <input type="hidden" name="merchant_id"   value="10000100">
+    <input type="hidden" name="merchant_key"  value="46f0cd694581a">
+    <input type="hidden" name="return_url"    id="pf-return">
+    <input type="hidden" name="cancel_url"    id="pf-cancel">
+    <input type="hidden" name="notify_url"    id="pf-notify">
+    <input type="hidden" name="name_first"    id="pf-name-first">
+    <input type="hidden" name="name_last"     id="pf-name-last">
+    <input type="hidden" name="email_address" id="pf-email">
+    <input type="hidden" name="m_payment_id"  id="pf-payment-id">
+    <input type="hidden" name="amount"        id="pf-amount">
+    <input type="hidden" name="item_name"     id="pf-item-name">
+    <input type="hidden" name="custom_str1"   value="escrow">
+  </form>
+
+  <script src="main.js"></script>
+  <script>
+    let cartTotal = 0;
+
+    async function loadOrderSummary() {
+      try {
+        const res  = await fetch('api/cart.php', { credentials: 'include' });
+        const data = await res.json();
+
+        if (data.error === 'not_logged_in') { window.location.href = 'Sign_Up.html'; return; }
+        if (!data.items || data.items.length === 0) { window.location.href = 'cart.html'; return; }
+
+        cartTotal = parseFloat(data.total.replace(',',''));
+
+        document.getElementById('order-items').innerHTML = data.items.map(item => `
+          <div class="order-item">
+            <img src="${item.image || 'images/placeholder.jpg'}" alt="${item.title}">
+            <div style="flex:1;">
+              <div class="order-item-title">${item.title}</div>
+              <div class="order-item-meta">Qty: ${item.quantity} · ${item.seller_name}</div>
+            </div>
+            <div class="order-item-price">R ${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('subtotal').textContent    = `R ${data.total}`;
+        document.getElementById('order-total').textContent = `R ${data.total}`;
+      } catch (e) {
+        document.getElementById('order-items').innerHTML = '<div style="color:#888;">Could not load cart.</div>';
+      }
+    }
+
+    async function placeOrder() {
+      const btn      = document.getElementById('pay-btn');
+      const errorBox = document.getElementById('error-box');
+      errorBox.style.display = 'none';
+
+      const name     = document.getElementById('ship-name').value.trim();
+      const email    = document.getElementById('ship-email').value.trim();
+      const street   = document.getElementById('ship-street').value.trim();
+      const city     = document.getElementById('ship-city').value.trim();
+      const postal   = document.getElementById('ship-postal').value.trim();
+      const province = document.getElementById('ship-province').value;
+
+      if (!name || !email || !street || !city || !postal || !province) {
+        errorBox.textContent   = 'Please fill in all required shipping fields.';
+        errorBox.style.display = 'block';
+        errorBox.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      btn.disabled    = true;
+      btn.textContent = 'Processing…';
+
+      try {
+        const res  = await fetch('api/checkout.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            shipping_name:    name,
+            shipping_address: `${street}, ${city}, ${province}, ${postal}`
+          })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          errorBox.textContent   = data.error || 'Could not place order.';
+          errorBox.style.display = 'block';
+          btn.disabled    = false;
+          btn.textContent = '🔒 Pay Securely with Escrow';
+          return;
+        }
+
+        // Submit to PayFast
+        const base       = 'http://localhost/igotaplug/';
+        const nameParts  = name.split(' ');
+        document.getElementById('pf-name-first').value  = nameParts[0] || name;
+        document.getElementById('pf-name-last').value   = nameParts.slice(1).join(' ') || '-';
+        document.getElementById('pf-email').value        = email;
+        document.getElementById('pf-payment-id').value   = `order_${data.order_id}`;
+        document.getElementById('pf-amount').value        = cartTotal.toFixed(2);
+        document.getElementById('pf-item-name').value     = `I Got A Plug Escrow Order #${data.order_id}`;
+        document.getElementById('pf-return').value        = `${base}order_success.html?order_id=${data.order_id}`;
+        document.getElementById('pf-cancel').value        = `${base}cart.html`;
+        document.getElementById('pf-notify').value        = `${base}api/payfast_notify.php`;
+
+        document.getElementById('payfast-form').submit();
+
+      } catch (e) {
+        errorBox.textContent   = 'Network error. Please try again.';
+        errorBox.style.display = 'block';
+        btn.disabled    = false;
+        btn.textContent = '🔒 Pay Securely with Escrow';
+      }
+    }
+
+    loadOrderSummary();
+  </script>
+</body>
+</html>

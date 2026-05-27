@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Got A Plug</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo">
+        <a href="#">
+          <img src="Logo/NameLogo.png" alt="I Got A Plug Logo">
+        </a>
+      </div>
+      <div class="nav-menubtn" id="menu-btn">
+        <i class="ri-menu-4-line"></i>
+      </div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+<!--SECTION 1 — Category Banners-->
+<section id="categories">
+  <div class="categoies">
+    <div class="small-container">
+      <h2>Categories</h2>
+      <div class="row">
+
+        <div class="col-3">
+          <h4>Clothing, Accessories & Footwear</h4>
+          <img src="images/Clothing stall.webp" alt="Flea market clothing stall">
+        </div>
+
+        <div class="col-3">
+          <h4>Antiques, Vintage & Collectibles</h4>
+          <img src="images/vintage.jpg" alt="Vintage collectibles">
+        </div>
+
+        <div class="col-3">
+          <h4>Tools, Electronics & Hardware</h4>
+          <img src="images/hardware.jpg" alt="Tools and hardware">
+        </div>
+
+        <div class="col-3">
+          <h4>Home & Garden</h4>
+          <img src="images/garden.jpg" alt="Home and garden items">
+        </div>
+
+        <div class="col-3">
+          <h4>Handmade & Artisan Crafts</h4>
+          <img src="images/crafts.jpg" alt="Handmade crafts">
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 2 — Products by Category-->
+<section>
+  <div class="small-container">
+    <h2>Browse by Category</h2>
+
+    <!-- ── CLOTHING, ACCESSORIES & FOOTWEAR ── -->
+    <div class="category-block">
+      <div class="category-header">
+        <img src="images/Clothing stall.webp" alt="">
+        <h3>Clothing, Accessories &amp; Footwear</h3>
+      </div>
+      <div class="category-divider"></div>
+      <div class="product-row">
+
+        <div class="product-card">
+          <img src="Product Items/denim.jpg" alt="Denim Jacket">
+          <div class="product-info">
+            <h5>Vintage Denim Jacket</h5>
+            <div class="price">R 180</div>
+            <div class="condition">Good condition · Size M</div>
+            <button class="btn-cart" data-id="1">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(1)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(1, this.dataset.price, this.dataset.title)"
+                data-price="180" data-title="Vintage Denim Jacket"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/belt.jpg" alt="Brown Leather belt">
+          <div class="product-info">
+            <h5>Leather Belt — Brown</h5>
+            <div class="price">R 60</div>
+            <div class="condition">Like new · 95 cm</div>
+            <button class="btn-cart" data-id="2">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(2)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(2, this.dataset.price, this.dataset.title)"
+                data-price="60" data-title="Leather Belt — Brown"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/canvas.jpg" alt="Canvas Sneakers">
+          <div class="product-info">
+            <h5>Canvas Sneakers</h5>
+            <div class="price">R 120</div>
+            <div class="condition">Used · Size 8</div>
+            <button class="btn-cart" data-id="3">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(3)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(3, this.dataset.price, this.dataset.title)"
+                data-price="120" data-title="Canvas Sneakers"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/dress.jpg" alt="Floral Summer Dress">
+          <div class="product-info">
+            <h5>Floral Summer Dress</h5>
+            <div class="price">R 95</div>
+            <div class="condition">Good condition · Size S</div>
+            <button class="btn-cart" data-id="4">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(4)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(4, this.dataset.price, this.dataset.title)"
+                data-price="95" data-title="Floral Summer Dress"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/sun hat.jpg" alt="Woven Sun Hat">
+          <div class="product-info">
+            <h5>Woven Sun Hat</h5>
+            <div class="price">R 45</div>
+            <div class="condition">Excellent · One size</div>
+            <button class="btn-cart" data-id="5">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(5)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(5, this.dataset.price, this.dataset.title)"
+                data-price="45" data-title="Woven Sun Hat"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /category-block -->
+
+
+    <!-- ── ANTIQUES, VINTAGE & COLLECTIBLES ── -->
+    <div class="category-block">
+      <div class="category-header">
+        <img src="images/vintage.jpg" alt="">
+        <h3>Antiques, Vintage &amp; Collectibles</h3>
+      </div>
+      <div class="category-divider"></div>
+      <div class="product-row">
+
+        <div class="product-card">
+          <img src="Product Items/brass clock.jpg" alt="Art Deco Brass Clock">
+          <div class="product-info">
+            <h5>Art Deco Brass Clock</h5>
+            <div class="price">R 550</div>
+            <div class="condition">Working · 1940s</div>
+            <button class="btn-cart" data-id="6">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(6)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(6, this.dataset.price, this.dataset.title)"
+                data-price="550" data-title="Art Deco Brass Clock"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/vinyl.jpg" alt="Vinyl Set">
+          <div class="product-info">
+            <h5>Vintage Vinyl Record Set</h5>
+            <div class="price">R 200</div>
+            <div class="condition">Set of 5 · 1960–70s</div>
+            <button class="btn-cart" data-id="7">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(7)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(7, this.dataset.price, this.dataset.title)"
+                data-price="200" data-title="Vintage Vinyl Record Set"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/tea set.jpg" alt="Porcelain Tea Set">
+          <div class="product-info">
+            <h5>Porcelain Tea Set</h5>
+            <div class="price">R 320</div>
+            <div class="condition">Complete · Minor crazing</div>
+            <button class="btn-cart" data-id="8">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(8)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(8, this.dataset.price, this.dataset.title)"
+                data-price="320" data-title="Porcelain Tea Set"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/postage stamps.jpg" alt="South African postage stamps">
+          <div class="product-info">
+            <h5>Old SA Postage Stamps</h5>
+            <div class="price">R 75</div>
+            <div class="condition">Collector's lot</div>
+            <button class="btn-cart" data-id="9">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(9)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(9, this.dataset.price, this.dataset.title)"
+                data-price="75" data-title="Old SA Postage Stamps"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/doorstop.jpg" alt="Cast Iron Doorstop">
+          <div class="product-info">
+            <h5>Cast Iron Doorstop</h5>
+            <div class="price">R 140</div>
+            <div class="condition">Good patina</div>
+            <button class="btn-cart" data-id="10">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(10)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(10, this.dataset.price, this.dataset.title)"
+                data-price="140" data-title="Cast Iron Doorstop"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /category-block -->
+
+
+    <!-- ── TOOLS, ELECTRONICS & HARDWARE ── -->
+    <div class="category-block">
+      <div class="category-header">
+        <img src="images/hardware.jpg" alt="">
+        <h3>Tools, Electronics &amp; Hardware</h3>
+      </div>
+      <div class="category-divider"></div>
+      <div class="product-row">
+
+        <div class="product-card">
+          <img src="Product Items/cordless drill.jpg" alt="Cordless Drill">
+          <div class="product-info">
+            <h5>Cordless Drill — Bosch</h5>
+            <div class="price">R 450</div>
+            <div class="condition">Working · With bits</div>
+            <button class="btn-cart" data-id="11">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(11)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(11, this.dataset.price, this.dataset.title)"
+                data-price="450" data-title="Cordless Drill — Bosch"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/wrench set.jpg" alt="Socket Wrench Set">
+          <div class="product-info">
+            <h5>Socket Wrench Set</h5>
+            <div class="price">R 180</div>
+            <div class="condition">Complete set</div>
+            <button class="btn-cart" data-id="12">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(12)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(12, this.dataset.price, this.dataset.title)"
+                data-price="180" data-title="Socket Wrench Set"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/radio.jpg" alt="Transistor Radio">
+          <div class="product-info">
+            <h5>Vintage Transistor Radio</h5>
+            <div class="price">R 250</div>
+            <div class="condition">Working · 1970s</div>
+            <button class="btn-cart" data-id="13">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(13)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(13, this.dataset.price, this.dataset.title)"
+                data-price="250" data-title="Vintage Transistor Radio"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/soldering.jpg" alt="Soldering Iron Kit">
+          <div class="product-info">
+            <h5>Soldering Iron Kit</h5>
+            <div class="price">R 95</div>
+            <div class="condition">Like new</div>
+            <button class="btn-cart" data-id="14">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(14)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(14, this.dataset.price, this.dataset.title)"
+                data-price="95" data-title="Soldering Iron Kit"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/tool box.jpg" alt="Wooden ToolBox">
+          <div class="product-info">
+            <h5>Wooden Toolbox</h5>
+            <div class="price">R 120</div>
+            <div class="condition">Solid · Some wear</div>
+            <button class="btn-cart" data-id="15">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(15)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(15, this.dataset.price, this.dataset.title)"
+                data-price="120" data-title="Wooden Toolbox"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /category-block -->
+
+
+    <!-- ── HOME & GARDEN ── -->
+    <div class="category-block">
+      <div class="category-header">
+        <img src="images/garden.jpg" alt="">
+        <h3>Home &amp; Garden</h3>
+      </div>
+      <div class="category-divider"></div>
+      <div class="product-row">
+
+        <div class="product-card">
+          <img src="Product Items/plant pots.jpg" alt="Terracotta Plant Pots">
+          <div class="product-info">
+            <h5>Terracotta Plant Pots (x3)</h5>
+            <div class="price">R 80</div>
+            <div class="condition">Assorted sizes</div>
+            <button class="btn-cart" data-id="16">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(16)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(16, this.dataset.price, this.dataset.title)"
+                data-price="80" data-title="Terracotta Plant Pots (x3)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/garden chairs.jpg" alt="Wrought Iron Garden Chairs">
+          <div class="product-info">
+            <h5>Wrought Iron Garden Chair</h5>
+            <div class="price">R 350</div>
+            <div class="condition">Good · Needs paint</div>
+            <button class="btn-cart" data-id="17">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(17)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(17, this.dataset.price, this.dataset.title)"
+                data-price="350" data-title="Wrought Iron Garden Chair"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/canister set.jpg" alt="Retro Kitchen Canister">
+          <div class="product-info">
+            <h5>Retro Kitchen Canister Set</h5>
+            <div class="price">R 160</div>
+            <div class="condition">Set of 4 · Ceramic</div>
+            <button class="btn-cart" data-id="18">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(18)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(18, this.dataset.price, this.dataset.title)"
+                data-price="160" data-title="Retro Kitchen Canister Set"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/frames.jpg" alt="Wooden Picture Frames">
+          <div class="product-info">
+            <h5>Wooden Picture Frames (x5)</h5>
+            <div class="price">R 70</div>
+            <div class="condition">Various sizes</div>
+            <button class="btn-cart" data-id="19">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(19)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(19, this.dataset.price, this.dataset.title)"
+                data-price="70" data-title="Wooden Picture Frames (x5)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/trowel and fork set.jpg" alt="Gardening Trowel and Fork set">
+          <div class="product-info">
+            <h5>Hand Trowel &amp; Fork Set</h5>
+            <div class="price">R 55</div>
+            <div class="condition">Good condition</div>
+            <button class="btn-cart" data-id="20">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(20)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(20, this.dataset.price, this.dataset.title)"
+                data-price="55" data-title="Hand Trowel & Fork Set"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /category-block -->
+
+
+    <!-- ── HANDMADE & ARTISAN CRAFTS ── -->
+    <div class="category-block">
+      <div class="category-header">
+        <img src="images/crafts.jpg" alt="">
+        <h3>Handmade &amp; Artisan Crafts</h3>
+      </div>
+      <div class="category-divider"></div>
+      <div class="product-row">
+
+        <div class="product-card">
+          <img src="Product Items/handpainted bowls.jpg" alt="Hand-painted Ceramic Bowls">
+          <div class="product-info">
+            <h5>Hand-painted Ceramic Bowl</h5>
+            <div class="price">R 220</div>
+            <div class="condition">Handmade · One of a kind</div>
+            <button class="btn-cart" data-id="21">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(21)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(21, this.dataset.price, this.dataset.title)"
+                data-price="220" data-title="Hand-painted Ceramic Bowl"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/macrame.jpg" alt="Macrame Wall Hanging">
+          <div class="product-info">
+            <h5>Macramé Wall Hanging</h5>
+            <div class="price">R 195</div>
+            <div class="condition">New · 60 × 80 cm</div>
+            <button class="btn-cart" data-id="22">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(22)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(22, this.dataset.price, this.dataset.title)"
+                data-price="195" data-title="Macramé Wall Hanging"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/candles.jpg" alt="Beeswax Pillar Candles">
+          <div class="product-info">
+            <h5>Beeswax Pillar Candles (x2)</h5>
+            <div class="price">R 90</div>
+            <div class="condition">Handpoured · Unscented</div>
+            <button class="btn-cart" data-id="23">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(23)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(23, this.dataset.price, this.dataset.title)"
+                data-price="90" data-title="Beeswax Pillar Candles (x2)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/bracelet.jpg" alt="Beaded Bracelet Set">
+          <div class="product-info">
+            <h5>Beaded Bracelet Set</h5>
+            <div class="price">R 65</div>
+            <div class="condition">Set of 3 · Glass beads</div>
+            <button class="btn-cart" data-id="24">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(24)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#BBDA52;
+                       border:1px solid #BBDA52;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(24, this.dataset.price, this.dataset.title)"
+                data-price="65" data-title="Beaded Bracelet Set"
+                style="flex:1;padding:6px;background:#2a2a2a;color:#f0b429;
+                       border:1px solid #f0b429;border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="Product Items/serving board.jpg" alt="Wood-burned Serving Board">
+          <div class="product-info">
+            <h5>Wood-burned Serving Board</h5>
+            <div class="price">R 280</div>
+            <div class="condition">Handmade · Acacia wood</div>
+            <button class="btn-cart" data-id="25">Add to Cart</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-msg" onclick="messageseller(25)"
+                style="flex:1;padding:6px;background:#2a2a2a;color:var(--primary-color);
+                       border:1px solid var(--primary-color);border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                💬 Message
+              </button>
+              <button class="btn-offer" onclick="makeOffer(25, this.dataset.price, this.dataset.title)"
+                data-price="280" data-title="Wood-burned Serving Board"
+                style="flex:1;padding:6px;background:#2a2a2a;color:var(--primary-color);
+                       border:1px solid var(--primary-color);border-radius:4px;font-size:11px;
+                       cursor:pointer;font-family:inherit;">
+                🏷 Offer
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /category-block -->
+
+  </div>
+</section>
+
+<script src="main.js"></script>
+<script src="product_actions.js"></script>
+<script>
+  // ── Cart: seed these products into the DB first (see igotaplug_db.sql) ──
+  document.querySelectorAll('.btn-cart').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const productId = parseInt(this.dataset.id);
+      const originalText = this.textContent;
+      this.disabled = true;
+      this.textContent = 'Adding…';
+
+      fetch('api/cart.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId, quantity: 1 })
+      })
+      .then(r => r.json())
+      .then(d => {
+        if (d.success) {
+          this.textContent = '✓ Added!';
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.disabled = false;
+          }, 1500);
+        } else if (d.error === 'not_logged_in') {
+          // Redirect to login seamlessly
+          window.location.href = 'Sign_Up.html';
+        } else {
+          // Any other error — reset button
+          this.textContent = originalText;
+          this.disabled = false;
+          alert(d.error || 'Could not add to cart. Please try again.');
+        }
+      })
+      .catch(() => {
+        // Reset button on network failure
+        this.textContent = originalText;
+        this.disabled = false;
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

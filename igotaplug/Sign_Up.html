@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Got A Plug — Sign Up</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: black; }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-box {
+      background: var(--primary-color);
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 24px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+      transition: 0.2s;
+    }
+
+    .auth-tab.active {
+      background: white;
+      color: #333;
+      border-radius: 4px;
+    }
+
+    .auth-box h2 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 6px;
+      background: white;
+      color: #333;
+      font-size: 14px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: white;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .auth-btn:hover { background: #555; }
+
+    .error-msg {
+      color: #8b0000;
+      background: rgba(255,255,255,0.8);
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+    }
+
+    .success-msg {
+      color: #1a4d2b;
+      background: rgba(255,255,255,0.8);
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+    }
+
+    .auth-footer {
+      color: rgba(255,255,255,0.7);
+      font-size: 11px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .auth-footer a { color: white; }
+
+    #login-panel { display: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo"><a href="#"><img src="Logo/NameLogo.png" alt="I Got A Plug Logo"></a></div>
+      <div class="nav-menubtn" id="menu-btn"><i class="ri-menu-4-line"></i></div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="Sellers.html">Sellers</a></li>
+      <li><a href="Contact_Us.html">Contact Us</a></li>
+      <li><a href="cart.html">Shopping Cart</a></li>
+      <li><a href="inbox.html">📬 Inbox</a></li>
+      <li><a href="offers.html">🏷 My Offers</a></li>
+      <li><a href="verify.html">✓ Verify Me</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-box">
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showPanel('register')">Register</button>
+        <button class="auth-tab"        onclick="showPanel('login')">Login</button>
+      </div>
+
+      <!-- ── REGISTER ── -->
+      <div id="register-panel">
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password (min. 8 chars)</label>
+          <input type="password" id="reg-password" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label>I want to…</label>
+          <select id="reg-role">
+            <option value="buyer">Buy items</option>
+            <option value="seller">Sell items</option>
+          </select>
+        </div>
+        <button class="auth-btn" onclick="doRegister()">Create Account</button>
+        <div class="error-msg"   id="reg-error"></div>
+        <div class="success-msg" id="reg-success"></div>
+        <p class="auth-footer">By signing up you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+      </div>
+
+      <!-- ── LOGIN ── -->
+      <div id="login-panel">
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="log-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="log-password" placeholder="••••••••">
+        </div>
+        <button class="auth-btn" onclick="doLogin()">Login</button>
+        <div class="error-msg"   id="log-error"></div>
+        <div class="success-msg" id="log-success"></div>
+      </div>
+
+      <p class="auth-footer">© 2025 I Got A Plug. All rights reserved.</p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    function showPanel(name) {
+      document.getElementById('register-panel').style.display = name === 'register' ? 'block' : 'none';
+      document.getElementById('login-panel').style.display    = name === 'login'    ? 'block' : 'none';
+      document.querySelectorAll('.auth-tab').forEach((t, i) =>
+        t.classList.toggle('active', (i === 0) === (name === 'register'))
+      );
+    }
+
+    async function doRegister() {
+      clearMessages();
+      const name     = document.getElementById('reg-name').value.trim();
+      const email    = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const role     = document.getElementById('reg-role').value;
+
+      if (!name || !email || !password) {
+        show('reg-error', 'Please fill in all fields.');
+        return;
+      }
+
+      const data = new FormData();
+      data.append('name', name);
+      data.append('email', email);
+      data.append('password', password);
+      data.append('role', role);
+
+      try {
+        const res  = await fetch('api/register.php', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+  show('reg-success', 'Account created! Redirecting…');
+  setTimeout(() => window.location.href = 'http://localhost/igotaplug/index.html', 1200);
+}else {
+          show('reg-error', json.error || 'Registration failed.');
+        }
+      } catch (e) {
+        show('reg-error', 'Connection error. Is XAMPP running?');
+      }
+    }
+
+    async function doLogin() {
+      clearMessages();
+      const email    = document.getElementById('log-email').value.trim();
+      const password = document.getElementById('log-password').value;
+
+      if (!email || !password) {
+        show('log-error', 'Please enter your email and password.');
+        return;
+      }
+
+      const data = new FormData();
+      data.append('email', email);
+      data.append('password', password);
+
+      try {
+        const res  = await fetch('api/login.php', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+  show('log-success', 'Login successful! Redirecting…');
+  setTimeout(() => {
+    if (json.role === 'seller') {
+      window.location.href = 'http://localhost/igotaplug/seller_dashboard.php';
+    } else {
+      window.location.href = 'http://localhost/igotaplug/index.html';
+    }
+  }, 1000);
+}
+      } catch (e) {
+        show('log-error', 'Connection error. Is XAMPP running?');
+      }
+    }
+
+    function show(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent  = msg;
+      el.style.display = 'block';
+    }
+
+    function clearMessages() {
+      ['reg-error','reg-success','log-error','log-success'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent   = '';
+        el.style.display = 'none';
+      });
+    }
+  </script>
+</body>
+</html>
